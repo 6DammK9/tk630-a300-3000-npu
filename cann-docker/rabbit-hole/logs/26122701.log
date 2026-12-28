@@ -1,0 +1,30 @@
+user@d920l11:~/docker-app/cann-npu$ docker exec -it cann-3000 /bin/bash
+root@d920l11:/# npu-smi
+Usage: npu-smi <Command|-h|-v> [Options...]
+
+npu-smi Command:
+        -h            This command's help information
+        --help        This command's help information
+        -v            Show npu-smi version information
+        info          Show hardware details
+        set           Modify device configuration properties
+        clear         Clear device information
+        upgrade       Upgrade MCU firmware
+root@d920l11:/# npu-smi info
++--------------------------------------------------------------------------------------------------------+
+| npu-smi 24.1.1.3                                 Version: 24.1.1.3                                     |
++-------------------------------+-----------------+------------------------------------------------------+
+| NPU     Name                  | Health          | Power(W)     Temp(C)           Hugepages-Usage(page) |
+| Chip    Device                | Bus-Id          | AICore(%)    Memory-Usage(MB)                        |
++===============================+=================+======================================================+
+| 16      310                   | OK              | 12.8         37                0     / 969           |
+| 0       0                     | 0000:04:00.0    | 0            630  / 7759                             |
++===============================+=================+======================================================+
++-------------------------------+-----------------+------------------------------------------------------+
+| NPU     Chip                  | Process id      | Process name             | Process memory(MB)        |
++===============================+=================+======================================================+
+| No running processes found in NPU 16                                                                   |
++===============================+=================+======================================================+
+root@d920l11:/# python3 -c "import acl;print(acl.get_soc_name())"
+Ascend310
+root@d920l11:/#

@@ -1,0 +1,39 @@
+analysis_workers  | 2026-12-27 22:38:20,729 : INFO : Loading hole models...
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-27-22:38:21.776.902 [op_tiling_manager.cc:109]1 ~FuncPerfScope:[GEPERFTRACE] The time cost of OpTilingManager::LoadSo is [699] micro seconds.
+analysis_workers  | [INFO] RUNTIME(1,python3.12):2026-12-27-22:38:21.993.032 [task_fail_callback_data_manager.cc:51] 1 RegTaskFailCallback: register TaskFailCallback finish, name:GeErrorTracking.
+analysis_workers  | [EVENT] PROFILING(1,python3.12):2026-12-27-22:38:21.993.173 [msprof_callback_impl.cpp:111] >>> (tid:1) MsprofCtrlCallback called, type: 255
+analysis_workers  | [EVENT] PROFILING(1,python3.12):2026-12-27-22:38:21.993.242 [ai_drv_dev_api.cpp:333] >>> (tid:1) Succeeded to DrvGetApiVersion version: 0x72317
+analysis_workers  | [ERROR] PROFILING(1,python3.12):2026-12-27-22:38:21.993.553 [ai_drv_dev_api.cpp:78] >>> (tid:1) Failed to drvGetPlatformInfo, ret=2
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-27-22:38:21.994.012 [acl.cpp:336]1 aclInit: [INIT][DEFAULT][Init][Version]init soc version failed, ret = 500000
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.286 [npu_driver.cc:361]1 RtGetRunMode:[drv api] drvGetPlatformInfo get run mode failed: drvRetCode=2!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.351 [api_impl.cc:6208]1 GetDevErrMsg:report error module_type=3, module_name=EE8888
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.409 [api_impl.cc:6208]1 GetDevErrMsg:ctx is NULL!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.473 [api_impl.cc:6289]1 GetDevMsg:Failed to GetDeviceErrMsg, retCode=0x7070001.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.528 [api_error.cc:3984]1 GetDevMsg:GetDeviceMsg failed, getMsgType=0.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.590 [api_c_device.cc:586]1 rtGetDevMsg:ErrCode=107002, desc=[context pointer null], InnerCode=0x7070001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.661 [error_message_manage.cc:48]1 FuncErrorReason:report error module_name=EE1001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.716 [error_message_manage.cc:48]1 FuncErrorReason:rtGetDevMsg execute failed, reason=[context pointer null]
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.808 [api_impl.cc:3766]1 DeviceSynchronize:report error module_type=3, module_name=EE8888
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.865 [api_impl.cc:3766]1 DeviceSynchronize:ctx is NULL!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.923 [api_error.cc:2585]1 DeviceSynchronize:Device synchronize failed.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.994.979 [api_c_device.cc:242]1 rtDeviceSynchronize:ErrCode=107002, desc=[context pointer null], InnerCode=0x7070001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.031 [error_message_manage.cc:48]1 FuncErrorReason:report error module_name=EE1001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.084 [error_message_manage.cc:48]1 FuncErrorReason:rtDeviceSynchronize execute failed, reason=[context pointer null]
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-27-22:38:21.995.143 [device.cpp:166]1 aclrtSynchronizeDeviceImpl: wait for compute device to finish failed, runtime result = 107002.
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-27-22:38:21.995.260 [acl.cpp:466]1 aclFinalize: [FINAL][DEFAULT][Finalize][Acl]repeatedly finalized
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.560 [npu_driver.cc:361]1 RtGetRunMode:[drv api] drvGetPlatformInfo get run mode failed: drvRetCode=2!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.626 [api_impl.cc:6208]1 GetDevErrMsg:report error module_type=3, module_name=EE8888
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.681 [api_impl.cc:6208]1 GetDevErrMsg:ctx is NULL!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.739 [api_impl.cc:6289]1 GetDevMsg:Failed to GetDeviceErrMsg, retCode=0x7070001.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.792 [api_error.cc:3984]1 GetDevMsg:GetDeviceMsg failed, getMsgType=0.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.847 [api_c_device.cc:586]1 rtGetDevMsg:ErrCode=107002, desc=[context pointer null], InnerCode=0x7070001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.900 [error_message_manage.cc:48]1 FuncErrorReason:report error module_name=EE1001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.995.954 [error_message_manage.cc:48]1 FuncErrorReason:rtGetDevMsg execute failed, reason=[context pointer null]
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.036 [api_impl.cc:3766]1 DeviceSynchronize:report error module_type=3, module_name=EE8888
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.093 [api_impl.cc:3766]1 DeviceSynchronize:ctx is NULL!
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.152 [api_error.cc:2585]1 DeviceSynchronize:Device synchronize failed.
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.209 [api_c_device.cc:242]1 rtDeviceSynchronize:ErrCode=107002, desc=[context pointer null], InnerCode=0x7070001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.263 [error_message_manage.cc:48]1 FuncErrorReason:report error module_name=EE1001
+analysis_workers  | [ERROR] RUNTIME(1,python3.12):2026-12-27-22:38:21.996.318 [error_message_manage.cc:48]1 FuncErrorReason:rtDeviceSynchronize execute failed, reason=[context pointer null]
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-27-22:38:21.996.378 [device.cpp:166]1 aclrtSynchronizeDeviceImpl: wait for compute device to finish failed, runtime result = 107002.
+analysis_workers  | 2026-12-27 22:38:21.996479101 [E:onnxruntime:Default, provider_bridge_ort.cc:2387 TryGetProviderInfo_CANN] /root/Ascend-CI/onnxruntime/onnxruntime/core/providers/cann/cann_call.cc:148 bool onnxruntime::CannCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*) [with ERRTYPE = int; bool THRW = true] /root/Ascend-CI/onnxruntime/onnxruntime/core/providers/cann/cann_call.cc:142 bool onnxruntime::CannCall(ERRTYPE, const char*, const char*, ERRTYPE, const char*) [with ERRTYPE = int; bool THRW = true] CANN failure 100037: ACL_ERROR_REPEAT_FINALIZE ; NPU=0 ; hostname=analysis_workers ; expr=aclFinalize();

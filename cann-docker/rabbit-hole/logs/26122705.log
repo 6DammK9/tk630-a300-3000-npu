@@ -1,0 +1,111 @@
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.541.555 [ge_api.cc:207][status:INIT]1 GEInitializeImpl:GEInitialize start
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.542.474 [ge_api.cc:221]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::GEAPICheckSupportedGlobalOptions is [5] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.551.676 [ge_api.cc:236]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::CheckOptionsValid is [31] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.552.372 [ge_api.cc:251]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::ManagerInitialize is [1] micro seconds.
+analysis_workers  | [EVENT] PROFILING(1,python3.12):2026-12-28-02:13:49.663.155 [msprof_callback_impl.cpp:110] >>> (tid:1) MsprofCtrlCallback called, type: 255
+analysis_workers  | [EVENT] PROFILING(1,python3.12):2026-12-28-02:13:49.663.177 [ai_drv_dev_api.cpp:333] >>> (tid:1) Succeeded to DrvGetApiVersion version: 0x72317
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.663.198 [ge_api.cc:270]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::InitProfiling is [55] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.718.035 [ge_api.cc:280]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::InitPreparation is [54514] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.718.059 [gelib.cc:113]1 Initialize:[GEPERFTRACE] GE Init Start
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.933.808 [gelib.cc:179]1 Initialize:[GEPERFTRACE] The time cost of GELib::InitializePrepare is [215741] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.934.000 [gelib.cc:337]1 SystemInitialize:Infer init GELib success, device id :-1
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.934.011 [gelib.cc:209]1 InnerInitialize:[GEPERFTRACE] The time cost of InnerInitialize::SystemInitialize is [13] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.938.227 [process_node_engine_manager.cc:63]1 Initialize:[GEPERFTRACE] The time cost of ProcessNodeEngineManager::Initialize[HOST_CPU] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.938.246 [process_node_engine_manager.cc:63]1 Initialize:[GEPERFTRACE] The time cost of ProcessNodeEngineManager::Initialize[NPU] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.938.251 [process_node_engine_manager.cc:63]1 Initialize:[GEPERFTRACE] The time cost of ProcessNodeEngineManager::Initialize[PS] is [1] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.938.256 [process_node_engine_manager.cc:63]1 Initialize:[GEPERFTRACE] The time cost of ProcessNodeEngineManager::Initialize[UDF] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.938.261 [gelib.cc:233]1 InnerInitialize:[GEPERFTRACE] The time cost of InnerInitialize::ProcessNodeEngine is [3978] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.257 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [GetDNNEngineObjs] in [libengine.so] is [67] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.272 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[AIcoreEngine] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.278 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_HCCL] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.282 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_AICPU] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.285 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_AICPU_ASCEND] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.289 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_AICPU_ASCEND_FFTS_PLUS] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.293 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_AICPU_FFTS_PLUS] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.296 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_DVPP] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.299 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_GE_LOCAL] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.302 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_HOST_CPU] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.306 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_RTS] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.309 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DNN_VM_RTS_FFTS_PLUS] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.312 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[DSAEngine] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.315 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[VectorEngine] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.318 [dnnengine_manager.cc:128]1 Initialize:[GEPERFTRACE] The time cost of DNNEngineManager::Initialize[ffts_plus] is [0] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.939.768 [gelib.cc:244]1 InnerInitialize:[GEPERFTRACE] The time cost of InnerInitialize::EngineInitialize is [1481] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:49.940.701 [op_tiling_manager.cc:109]1 ~FuncPerfScope:[GEPERFTRACE] The time cost of OpTilingManager::LoadSo is [764] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.130.951 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libfe.so] is [190184] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.132.963 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libge_local_engine.so] is [1911] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.144.178 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/librts_engine.so] is [11149] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.149.315 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libaicpu_ascend_engine.so] is [5059] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.153.007 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libhost_cpu_engine.so] is [3625] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.168.642 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libaicpu_tf_engine.so] is [15572] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.195.395 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libffts.so] is [26669] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.199.049 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/plugin/opskernel/libdvpp_engine.so] is [3550] micro seconds.
+analysis_workers  | [INFO] HCCL(1,python3.12):2026-12-28-02:13:50.249.971 [adapter_rts.cc:2720] [1][adapter_rts.cc][CallBackInitRts] g_deviceType [6] g_deviceLogicId [-1] g_devicePhyId [-1]
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.345.167 [plugin_manager.cc:722]1 LoadSoWithFlags:[GEPERFTRACE] The time cost of PluginManager::Dlopen[/usr/local/Ascend/ascend-toolkit/8.1.RC1/aarch64-linux/lib64/libhcom_graph_adaptor.so] is [146054] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.345.199 [ops_kernel_manager.cc:79]1 Initialize:[GEPERFTRACE] The time cost of OpsKernelManager::LoadPluginManagerSo is [404484] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.345.439 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Initialize] in [libaicpu_ascend_engine.so] is [228] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.345.622 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Initialize] in [libaicpu_tf_engine.so] is [169] micro seconds.
+analysis_workers  | [INFO] DVPP(1,python3.12):2026-12-28-02:13:50.345.643 [dvpp_engine.cc:34][ENGINE][Initialize:34][tid:1]dvpp engine do not support
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.345.648 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Initialize] in [libdvpp_engine.so] is [15] micro seconds.
+analysis_workers  | [INFO] ATRACE(1,python3.12):2026-12-28-02:13:50.345.683 [tracer_mgr_operate.c:66](tid:1) create object FE_Global_Trace success, exitSave(false), noLock(false).
+analysis_workers  | [INFO] ATRACE(1,python3.12):2026-12-28-02:13:50.345.700 [tracer_mgr_operate.c:66](tid:1) create object FE_Statistics_Trace success, exitSave(false), noLock(false).
+analysis_workers  | [INFO] TUNE(1,python3.12):2026-12-28-02:13:50.348.470 [cann_kb_pyfunc_mgr.cpp:72][CANNKB][Tid:1]"CannKbPyfuncMgr: Enter PyObjectInit, reference_ is 0!"
+analysis_workers  | [INFO] TUNE(1,python3.12):2026-12-28-02:13:50.348.496 [handle_manager.cpp:115][CANNKB][Tid:1]"Start to run init functions to load dynamic python lib!"
+analysis_workers  | [INFO] TUNE(1,python3.12):2026-12-28-02:13:50.348.570 [handle_manager.cpp:407][CANNKB][Tid:1]"Init functions of loading dynamic python lib end!"
+analysis_workers  | [INFO] TUNE(1,python3.12):2026-12-28-02:13:50.348.574 [cann_kb_pyfunc_mgr.cpp:24][CANNKB][Tid:1]"CANN_KB_Py has already been initialized."
+analysis_workers  | [ERROR] TUNE(1,python3.12):2026-12-28-02:13:50.348.998 [pywrapper.cpp:95][CANNKB][Tid:1]"ModuleNotFoundError: No module named 'tbe'
+analysis_workers  | "
+analysis_workers  | [ERROR] TUNE(1,python3.12):2026-12-28-02:13:50.349.058 [cann_kb_pyfunc_mgr.cpp:98][CANNKB][Tid:1]"PyObjectInit: Import repository_manager_log error"
+analysis_workers  | [ERROR] TUNE(1,python3.12):2026-12-28-02:13:50.349.065 [py_interface.cpp:28][CANNKB][Tid:1]"PyObjectInit of CannKbPyfuncMgr Error!"
+analysis_workers  | [ERROR] TUNE(1,python3.12):2026-12-28-02:13:50.349.068 [cann_kb_api.cpp:24][CANNKB][Tid:1]"Run PyInterfaceInit Error!"
+analysis_workers  | [ERROR] TEFUSION(1,python3.12):2026-12-28-02:13:50.349.073 [python_adapter_manager.cc:94]1 InitCannKB call CannKbInit failed. res = [3]. init params: [Ascend310, 2, ].
+analysis_workers  | [ERROR] TEFUSION(1,python3.12):2026-12-28-02:13:50.349.093 [python_adapter_manager.cc:47]1 Initialize AOE Failed to call InitCannKB
+analysis_workers  | [ERROR] FE(1,python3.12):2026-12-28-02:13:50.349.114 [tbe_op_store_adapter.cc:1889]1 InitializeTeFusion:"[GraphOpt][InitializeInner][InitTbeFunc] Failed to init tbe."
+analysis_workers  | [ERROR] FE(1,python3.12):2026-12-28-02:13:50.349.136 [tbe_op_store_adapter.cc:1856]1 InitializeInner:"[GraphOpt][InitializeInner][InitTeFusion]: Failed to initialize TeFusion."
+analysis_workers  | [ERROR] FE(1,python3.12):2026-12-28-02:13:50.349.149 [op_store_adapter_manager.cc:79]1 InitializeAdapter:"[SubGraphOpt][PreCompileOp][InitAdapter] InitializeAdapter adapter [tbe_op_adapter] failed! Ret [4294967295]"
+analysis_workers  | [ERROR] FE(1,python3.12):2026-12-28-02:13:50.349.243 [op_store_adapter_manager.cc:120]1 Initialize:"[SubGraphOpt][PreCompileOp][Init] Initialize op store adapter failed, OpsStoreName[tbe-custom]."
+analysis_workers  | [ERROR] FE(1,python3.12):2026-12-28-02:13:50.349.260 [fusion_manager.cc:115]1 Initialize:"[FusionMngr][Init] Op store adapter manager init failed."
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.349.307 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Initialize] in [libfe.so] is [3653] micro seconds.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-02:13:50.349.335 [ops_kernel_manager.cc:83]1 Initialize: ErrorNo: 1343250441(There is no valid so about OpsKernelInfoStore or GraphOptimizer.) [INIT][OPS_KER]PluginManager InvokeAll failed.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.349.345 [gelib.cc:256]1 InnerInitialize:[GEPERFTRACE] The time cost of InnerInitialize::OpsManagerInitialize is [409564] micro seconds.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-02:13:50.349.351 [gelib.cc:258]1 InnerInitialize: ErrorNo: 1343250441(There is no valid so about OpsKernelInfoStore or GraphOptimizer.) [INIT][OPS_KER][Init][OpsManager]GE ops manager initial failed.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.361.857 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libaicpu_ascend_engine.so] is [12473] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.361.896 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libaicpu_tf_engine.so] is [17] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.361.904 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libdvpp_engine.so] is [2] micro seconds.
+analysis_workers  | [INFO] ATRACE(1,python3.12):2026-12-28-02:13:50.368.528 [tracer_mgr_operate.c:248](tid:1) destroy object FE_Global_Trace, exitSave(false).
+analysis_workers  | [INFO] ATRACE(1,python3.12):2026-12-28-02:13:50.368.542 [tracer_mgr_operate.c:248](tid:1) destroy object FE_Statistics_Trace, exitSave(false).
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.555 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libfe.so] is [6646] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.567 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libffts.so] is [5] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.578 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libge_local_engine.so] is [5] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.595 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libhcom_graph_adaptor.so] is [9] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.623 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [libhost_cpu_engine.so] is [20] micro seconds.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.640 [dnnengine_manager.cc:41]1 ~InvokeFuncPerfRecorder:[GEPERFTRACE] The time cost of InvokeAll [Finalize] in [librts_engine.so] is [9] micro seconds.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-02:13:50.368.707 [gelib.cc:183]1 Initialize: ErrorNo: 1343250441(There is no valid so about OpsKernelInfoStore or GraphOptimizer.) [INIT][OPS_KER][Init][GeLib]GeLib initial failed.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-02:13:50.368.758 [ge_api.cc:286]1 GEInitializeImpl:[GEPERFTRACE] The time cost of GEInitialize::GELibInitialize is [650699] micro seconds.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-02:13:50.368.765 [ge_api.cc:288]1 GEInitializeImpl: ErrorNo: 1343229953(GEInitialize Failed.) [INIT][OPS_KER][Init][GELib]Failed, error code = 1343250441
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-02:13:50.368.772 [ge_api.cc:370]1 GEInitialize: ErrorNo: 4294967295(failed) [INIT][OPS_KER][GEInit] GEInitialize failed, error code:4294967295.
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-02:13:50.368.788 [local_compiler.cpp:76]1 Init: [INIT][OPS_KER][Initialize][Ge]GEInitialize failed. ge result = 4294967295
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-02:13:50.368.812 [op_compile_service.cpp:73]1 SetCompileStrategy: [INIT][OPS_KER][Init][Compiler]Init compiler failed
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-02:13:50.368.826 [op_compile_processor.cpp:67]1 Init: [INIT][OPS_KER][Set][Options]OpCompileProcessor init failed!
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-02:13:50.368.838 [op_compile_processor.cpp:95]1 OpCompile: [INIT][OPS_KER][Init][Env]init env failed!
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-02:13:50.368.843 [op_compiler.cpp:196]1 aclopCompileAndExecute: [INIT][OPS_KER]build op model failed, result = 500001
+analysis_workers  | 2026-12-28 02:13:50.371124413 [E:onnxruntime:Default, cann_call.cc:144 CannCall] CANN failure 500001: ACL_ERROR_FAILURE ; NPU=0 ; hostname=analysis_workers ; expr=aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, __null, stream);
+analysis_workers  | 2026-12-28 02:13:50.371165633 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running Sub node. Name:'' Status Message: CANN error executing aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, NULL, stream)
+analysis_workers  | Traceback (most recent call last):
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 221, in <module>
+analysis_workers  |     main()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 215, in main
+analysis_workers  |     init_worker()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 55, in init_worker
+analysis_workers  |     g_analysis_session.init()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 70, in init
+analysis_workers  |     self._warmup_models_if_needed()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 77, in _warmup_models_if_needed
+analysis_workers  |     self._process_image_batch_plate([np.zeros((32, 32, 3), dtype=np.float32) for _ in range(self._config.preferred_batch_size)])
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 593, in _process_image_batch_plate
+analysis_workers  |     batched_output = self._ort_sess_plate_proposal.run(output_nodes, {'input': image_resized_mats})
+analysis_workers  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  |   File "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 296, in run
+analysis_workers  |     return self._sess.run(output_names, input_feed, run_options)
+analysis_workers  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  | onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Sub node. Name:'' Status Message: CANN error executing aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, NULL, stream)

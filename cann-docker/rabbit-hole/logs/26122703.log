@@ -1,0 +1,43 @@
+analysis_workers  | onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 15
+analysis_workers  | 2026-12-27 23:48:53,783 : INFO : Loading LLM prompt from file /llm_prompt.txt...
+analysis_workers  | 2026-12-27 23:48:53,783 : INFO : Initializing LLM client...
+analysis_workers  | 2026-12-27 23:48:53,883 : INFO : Loading plate model...
+analysis_workers  | 2026-12-27 23:49:02,697 : INFO : Loading hole models...
+analysis_workers  | 2026-12-27 23:49:08,724 : INFO : Loading rod models...
+analysis_workers  | 2026-12-27 23:49:10,294 : INFO : Warming up models for prefered batch size: 1...
+analysis_workers  | 2026-12-27 23:49:11.279888381 [E:onnxruntime:Default, cann_call.cc:144 CannCall] CANNGRAPH failure -1: GRAPH_FAILED ; NPU=0 ; hostname=analysis_workers ; expr=ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph);
+analysis_workers  | 2026-12-27 23:49:11.355051044 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running main_graph_5966938492036757334_3 node. Name:'CANNExecutionProvider_main_graph_5966938492036757334_3_3' Status Message: CANN Graph error executing ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph)
+analysis_workers  | Traceback (most recent call last):
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 221, in <module>
+analysis_workers  |     main()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 215, in main
+analysis_workers  |     init_worker()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 55, in init_worker
+analysis_workers  |     g_analysis_session.init()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 60, in init
+analysis_workers  |     self._warmup_models_if_needed()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 67, in _warmup_models_if_needed
+analysis_workers  |     self._process_image_batch_plate([np.zeros((32, 32, 3), dtype=np.float32) for _ in range(self._config.preferred_batch_size)])
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 583, in _process_image_batch_plate
+analysis_workers  |     batched_output = self._ort_sess_plate_proposal.run(output_nodes, {'input': image_resized_mats})
+analysis_workers  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  |   File "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 296, in run
+analysis_workers  |     return self._sess.run(output_names, input_feed, run_options)
+analysis_workers  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  | onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running main_graph_5966938492036757334_3 node. Name:'CANNExecutionProvider_main_graph_5966938492036757334_3_3' Status Message: CANN Graph error executing ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph)
+
+$ sudo npu-smi info
++--------------------------------------------------------------------------------------------------------+
+| npu-smi 24.1.1.3                                 Version: 24.1.1.3                                     |
++-------------------------------+-----------------+------------------------------------------------------+
+| NPU     Name                  | Health          | Power(W)     Temp(C)           Hugepages-Usage(page) |
+| Chip    Device                | Bus-Id          | AICore(%)    Memory-Usage(MB)                        |
++===============================+=================+======================================================+
+| 1       310                   | OK              | 12.8         42                15    / 969           |
+| 0       0                     | 0000:04:00.0    | 0            700  / 7759                             |
++===============================+=================+======================================================+
++-------------------------------+-----------------+------------------------------------------------------+
+| NPU     Chip                  | Process id      | Process name             | Process memory(MB)        |
++===============================+=================+======================================================+
+| 1       0                     | 41926           | python3.12               | 94                        |
++===============================+=================+======================================================+

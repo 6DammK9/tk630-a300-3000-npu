@@ -1,0 +1,39 @@
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.222 [dnnengine_manager.cc:407]5645 GetDNNEngineName: ErrorNo: 1343242282(assign engine failed) [COMP][SUB_OPT][Check][OpSupported]Op type BroadcastToD of ops kernel AIcoreEngine is unsupported, reason : [tbe-custom]:op type BroadcastToD is not found in this op store.[tbe-custom]:op type BroadcastToD is not found in this op store.[Static shape check]:data type DT_INT64 of input [x] is not supported. All supported data type and format of tensor input0.x is: Data Type: {DT_FLOAT16,DT_FLOAT,DT_INT32,DT_INT8,DT_UINT8}Format:{ND,ND,ND,ND,ND}
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.412 [dnnengine_manager.cc:422]5645 GetDNNEngineName: ErrorNo: 1343242282(assign engine failed) [COMP][SUB_OPT][Get][DNNEngineName]Can't find any supported ops kernel and engine of BroadcastToD68, type is BroadcastToD
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.435 [engine_place.cc:67]5645 SelectEngine: ErrorNo: 1343229963(GE is not yet initialized or is finalized.) [COMP][SUB_OPT][Check][Param] Can not find engine of op name BroadcastToD68 type BroadcastToD
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.464 [engine_place.cc:148]5645 operator(): ErrorNo: 4294967295(failed) [COMP][SUB_OPT]Assert ((SelectEngine(node_ptr, exclude_engines, is_check_support_success, op_info)) == ge::SUCCESS) failed
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.491 [engine_place.cc:169]1 Run: ErrorNo: 1343225857(Parameter invalid!) [COMP][SUB_OPT]Failed to SelectEngine.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.973 [engine_place.cc:122]1 RunAllSubgraphs: ErrorNo: 4294967295(failed) [COMP][SUB_OPT]RunAllSubgraphs failed, graph=online.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.048.987 [graph_manager.cc:3355]1 OptimizeSubgraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Call][Run] Engine placer run failed, graph:online.
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-03:19:21.048.995 [graph_manager.cc:967]1 PreRunOptimizeSubGraph:[GEPERFTRACE] The time cost of GraphManager::OptimizeSubgraph is [1737] micro seconds.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.000 [graph_manager.cc:967]1 PreRunOptimizeSubGraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Process][GraphManager_OptimizeSubgraph] failed
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.005 [graph_manager.cc:3882]1 OptimizeGraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Run][PreRunOptimizeSubGraph] failed for graph:online, session_id:67.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.010 [pne_model_builder.cc:120]1 OptimizeGraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Optimize][Graph] failed, graph = online, engine = NPU
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.027 [graph_manager.cc:1131]1 PreRun: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Build][Model] failed, session_id:67, graph_id:67.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.558 [graph_manager.cc:1181]1 StartForRunGraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Call][PreRun] Failed, graph_id:67, session_id:67.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.570 [graph_manager.cc:1779]1 BuildGraph: ErrorNo: 4294967295(failed) [COMP][SUB_OPT][Call][StartForRunGraph] failed! graph_id:67.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-03:19:21.049.609 [ge_generator.cc:1624]1 BuildModelWithGraphId: ErrorNo: 1343266819(Graph manager build graph failed.) [COMP][DEFAULT][Build][Graph] fail, graph id: 67
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-03:19:21.049.650 [local_compiler.cpp:120]1 OnlineCompileAndDump: [COMP][DEFAULT][Build][SingleOpModel]call ge interface generator.BuildSingleOpModel failed. ge result = 4294967295
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-03:19:21.049.679 [local_compiler.cpp:133]1 OnlineCompileAndDump: [COMP][DEFAULT]OnlineCompileAndDump failed
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-03:19:21.049.835 [acl_resource_manager.cpp:525]1 GetOpModel: [FINAL][FINAL][Build][Op]Fail to build op model
+analysis_workers  | [ERROR] ASCENDCL(1,python3.12):2026-12-28-03:19:21.049.872 [op_compiler.cpp:196]1 aclopCompileAndExecute: [FINAL][FINAL]build op model failed, result = 500002
+analysis_workers  | 2026-12-28 03:19:21.051981611 [E:onnxruntime:Default, cann_call.cc:144 CannCall] CANN failure 500002: ACL_ERROR_GE_FAILURE ; NPU=0 ; hostname=analysis_workers ; expr=aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, __null, stream);
+analysis_workers  | 2026-12-28 03:19:21.052027741 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running Mul node. Name:'/Mul_5' Status Message: CANN error executing aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, NULL, stream)
+analysis_workers  | Traceback (most recent call last):
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 221, in <module>
+analysis_workers  |     main()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 215, in main
+analysis_workers  |     init_worker()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 55, in init_worker
+analysis_workers  |     g_analysis_session.init()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 70, in init
+analysis_workers  |     self._warmup_models_if_needed()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 77, in _warmup_models_if_needed
+analysis_workers  |     self._process_image_batch_plate([np.zeros((32, 32, 3), dtype=np.float32) for _ in range(self._config.preferred_batch_size)])
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 593, in _process_image_batch_plate
+analysis_workers  |     batched_output = self._ort_sess_plate_proposal.run(output_nodes, {'input': image_resized_mats})
+analysis_workers  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  |   File "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 296, in run
+analysis_workers  |     return self._sess.run(output_names, input_feed, run_options)
+analysis_workers  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  | onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running Mul node. Name:'/Mul_5' Status Message: CANN error executing aclopCompileAndExecute("BroadcastToD", prepare.inputDesc_.size(), prepare.inputDesc_.data(), prepare.inputBuffers_.data(), prepare.outputDesc_.size(), prepare.outputDesc_.data(), prepare.outputBuffers_.data(), prepare.opAttr_, ACL_ENGINE_SYS, ACL_COMPILE_SYS, NULL, stream)

@@ -1,0 +1,30 @@
+analysis_workers  | 2026-12-28 00:24:09,309 : INFO : Loading rod models...
+analysis_workers  | 2026-12-28 00:24:10,866 : INFO : Warming up models for prefered batch size: 1...
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-00:24:11.134.437 [acl_graph_parser_util.cc:214][status:INIT]1 AclParserInitialize:AclParserInitialize start
+analysis_workers  | [INFO] GE(1,python3.12):2026-12-28-00:24:11.211.510 [acl_graph_parser_util.cc:255][status:STOP]1 AclParserInitialize:AclParserInitialize finished
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.838.466 [onnx_parser.cc:429]1 ConstructOriType: ErrorNo: 1343225857(Parameter invalid!) [COMP][PARSER][Check][Param]The opset of domain[com.microsoft] has no responding version.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.838.502 [onnx_parser.cc:574]1 Prechecker: ErrorNo: 1343225857(Parameter invalid!) [COMP][PARSER][Construct][OriType] for [sub_graph_5966938492036757334_0] failed.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.838.510 [onnx_parser.cc:1025]1 ModelParseToGraphImpl: ErrorNo: 4294967295(failed) [COMP][PARSER][Invoke][Prechecker] failed.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.838.518 [onnx_parser.cc:935]1 ModelParseToGraph: ErrorNo: 4294967295(failed) [COMP][PARSER][Parse][Model] Model parse to graph failed, graph name:/backbone/model/timm_model/If_0_then_branch.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.842.213 [onnx_parser.cc:1128]1 ParseFromMemory: ErrorNo: 4294967295(failed) [COMP][PARSER][Parse][Model] To Graph failed.
+analysis_workers  | [ERROR] GE(1,python3.12):2026-12-28-00:24:11.846.907 [onnx_parser.cc:157]1 aclgrphParseONNXFromMem: ErrorNo: 4294967295(failed) [COMP][PARSER][Parser][Graph] domi_default_20261228002411_0 failed.
+analysis_workers  | 2026-12-28 00:24:11.849932221 [E:onnxruntime:Default, cann_call.cc:144 CannCall] CANNGRAPH failure -1: GRAPH_FAILED ; NPU=0 ; hostname=analysis_workers ; expr=ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph);
+analysis_workers  | 2026-12-28 00:24:11.922889678 [E:onnxruntime:, sequential_executor.cc:572 ExecuteKernel] Non-zero status code returned while running main_graph_5966938492036757334_3 node. Name:'CANNExecutionProvider_main_graph_5966938492036757334_3_3' Status Message: CANN Graph error executing ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph)
+analysis_workers  | Traceback (most recent call last):
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 221, in <module>
+analysis_workers  |     main()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 215, in main
+analysis_workers  |     init_worker()
+analysis_workers  |   File "/app/analysis_workers/src/main.py", line 55, in init_worker
+analysis_workers  |     g_analysis_session.init()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 60, in init
+analysis_workers  |     self._warmup_models_if_needed()
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 67, in _warmup_models_if_needed
+analysis_workers  |     self._process_image_batch_plate([np.zeros((32, 32, 3), dtype=np.float32) for _ in range(self._config.preferred_batch_size)])
+analysis_workers  |   File "/app/analysis_workers/src/analysis_session.py", line 583, in _process_image_batch_plate
+analysis_workers  |     batched_output = self._ort_sess_plate_proposal.run(output_nodes, {'input': image_resized_mats})
+analysis_workers  |                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  |   File "/opt/venv/lib/python3.12/site-packages/onnxruntime/capi/onnxruntime_inference_collection.py", line 296, in run
+analysis_workers  |     return self._sess.run(output_names, input_feed, run_options)
+analysis_workers  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analysis_workers  | onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Non-zero status code returned while running main_graph_5966938492036757334_3 node. Name:'CANNExecutionProvider_main_graph_5966938492036757334_3_3' Status Message: CANN Graph error executing ge::aclgrphParseONNXFromMem(string_model.data(), string_model.size(), parser_params, graph)
