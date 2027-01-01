@@ -1,0 +1,256 @@
+$ sh serve.sh
+INFO 12-29 15:49:43 [__init__.py:39] Available plugins for group vllm.platform_plugins:
+INFO 12-29 15:49:43 [__init__.py:41] - ascend -> vllm_ascend:register
+INFO 12-29 15:49:43 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-29 15:49:43 [__init__.py:235] Platform plugin ascend is activated
+WARNING 12-29 15:49:45 [_custom_ops.py:20] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-29 15:49:49 [importing.py:63] Triton not installed or not compatible; certain GPU-related functions will not be available.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture DeepSeekMTPModel is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_mtp:CustomDeepSeekMTP.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture Qwen2VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_vl:AscendQwen2VLForConditionalGeneration.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture Qwen2_5_VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_5_vl:AscendQwen2_5_VLForConditionalGeneration.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture DeepseekV2ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV2ForCausalLM.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture DeepseekV3ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV3ForCausalLM.
+WARNING 12-29 15:49:49 [registry.py:413] Model architecture Qwen3MoeForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen3_moe:CustomQwen3MoeForCausalLM.
+INFO 12-29 15:49:51 [api_server.py:1395] vLLM API server version 0.9.2
+INFO 12-29 15:49:51 [cli_args.py:325] non-default args: {'host': '0.0.0.0', 'model': 'openpangu/openPangu-Embedded-1B-model', 'tokenizer_mode': 'slow', 'trust_remote_code': True, 'dtype': 'bfloat16', 'max_model_len': 32768, 'served_model_name': ['pangu_embedded_1b'], 'distributed_executor_backend': 'mp', 'gpu_memory_utilization': 0.93, 'enable_prefix_caching': False, 'max_num_batched_tokens': 4096, 'max_num_seqs': 1, 'enable_chunked_prefill': False}
+config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████| 858/858 [00:00<00:00, 5.44MB/s]
+configuration_openpangu_dense.py: 1.69kB [00:00, 6.62MB/s]
+A new version of the following files was downloaded from https://huggingface.co/openpangu/openPangu-Embedded-1B-model:
+- configuration_openpangu_dense.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+INFO 12-29 15:50:06 [config.py:841] This model supports multiple tasks: {'embed', 'reward', 'classify', 'generate'}. Defaulting to 'generate'.
+INFO 12-29 15:50:06 [config.py:1472] Using max model len 32768
+INFO 12-29 15:50:06 [config.py:2285] Chunked prefill is enabled with max_num_batched_tokens=4096.
+WARNING 12-29 15:50:06 [ascend_config.py:168] ACL Graph is currently experimental. Please raise an issue on https://github.com/vllm-project/vllm-ascend/issues if you encourage any Error
+INFO 12-29 15:50:06 [platform.py:174] PIECEWISE compilation enabled on NPU. use_inductor not supported - using only ACL Graph mode
+INFO 12-29 15:50:06 [utils.py:321] Calculated maximum supported batch sizes for ACL graph: 71
+INFO 12-29 15:50:06 [utils.py:347] No adjustment needed for ACL graph batch sizes: PanguEmbeddedForCausalLM model (layers: 26) with 67 sizes
+tokenizer_config.json: 6.31kB [00:00, 15.9MB/s]
+tokenization_openpangu.py: 10.0kB [00:00, 5.83MB/s]
+A new version of the following files was downloaded from https://huggingface.co/openpangu/openPangu-Embedded-1B-model:
+- tokenization_openpangu.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+./tokenizer.model: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 2.48M/2.48M [00:01<00:00, 1.54MB/s]
+special_tokens_map.json: 100%|████████████████████████████████████████████████████████████████████████████████████████| 558/558 [00:00<00:00, 2.77MB/s]
+WARNING 12-29 15:50:13 [tokenizer.py:262] Using a slow tokenizer. This might cause a significant slowdown. Consider using a fast tokenizer instead.
+generation_config.json: 100%|██████████████████████████████████████████████████████████████████████████████████████████| 210/210 [00:00<00:00, 995kB/s]
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+The following generation flags are not valid and may be ignored: ['top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+INFO 12-29 15:50:21 [__init__.py:39] Available plugins for group vllm.platform_plugins:
+INFO 12-29 15:50:21 [__init__.py:41] - ascend -> vllm_ascend:register
+INFO 12-29 15:50:21 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-29 15:50:21 [__init__.py:235] Platform plugin ascend is activated
+WARNING 12-29 15:50:22 [_custom_ops.py:20] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-29 15:50:25 [core.py:526] Waiting for init message from front-end.
+INFO 12-29 15:50:26 [importing.py:63] Triton not installed or not compatible; certain GPU-related functions will not be available.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture DeepSeekMTPModel is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_mtp:CustomDeepSeekMTP.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture Qwen2VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_vl:AscendQwen2VLForConditionalGeneration.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture Qwen2_5_VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_5_vl:AscendQwen2_5_VLForConditionalGeneration.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture DeepseekV2ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV2ForCausalLM.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture DeepseekV3ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV3ForCausalLM.
+WARNING 12-29 15:50:26 [registry.py:413] Model architecture Qwen3MoeForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen3_moe:CustomQwen3MoeForCausalLM.
+INFO 12-29 15:50:26 [core.py:69] Initializing a V1 LLM engine (v0.9.2) with config: model='openpangu/openPangu-Embedded-1B-model', speculative_config=None, tokenizer='openpangu/openPangu-Embedded-1B-model', skip_tokenizer_init=False, tokenizer_mode=slow, revision=None, override_neuron_config={}, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=32768, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, disable_custom_all_reduce=True, quantization=None, enforce_eager=False, kv_cache_dtype=auto,  device_config=npu, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=pangu_embedded_1b, num_scheduler_steps=1, multi_step_stream_outputs=True, enable_prefix_caching=False, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":["all"],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.unified_ascend_attention_with_output"],"use_inductor":false,"compile_sizes":[],"inductor_compile_config":{},"inductor_passes":{},"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"max_capture_size":512,"local_cache_dir":null}
+WARNING 12-29 15:50:26 [multiproc_worker_utils.py:307] Reducing Torch parallelism from 8 threads to 1 to avoid unnecessary CPU contention. Set OMP_NUM_THREADS in the external environment to tune this value as needed.
+INFO 12-29 15:50:26 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 16777216, 10, 'psm_77773b8d'), local_subscribe_addr='ipc:///tmp/4d801e36-5343-42a7-aaf2-7e84cf28af82', remote_subscribe_addr=None, remote_addr_ipv6=False)
+INFO 12-29 15:50:33 [__init__.py:39] Available plugins for group vllm.platform_plugins:
+INFO 12-29 15:50:33 [__init__.py:41] - ascend -> vllm_ascend:register
+INFO 12-29 15:50:33 [__init__.py:44] All plugins in this group will be loaded. Set `VLLM_PLUGINS` to control which plugins to load.
+INFO 12-29 15:50:33 [__init__.py:235] Platform plugin ascend is activated
+WARNING 12-29 15:50:34 [_custom_ops.py:20] Failed to import from vllm._C with ModuleNotFoundError("No module named 'vllm._C'")
+INFO 12-29 15:50:38 [importing.py:63] Triton not installed or not compatible; certain GPU-related functions will not be available.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture DeepSeekMTPModel is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_mtp:CustomDeepSeekMTP.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture Qwen2VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_vl:AscendQwen2VLForConditionalGeneration.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture Qwen2_5_VLForConditionalGeneration is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen2_5_vl:AscendQwen2_5_VLForConditionalGeneration.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture DeepseekV2ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV2ForCausalLM.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture DeepseekV3ForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.deepseek_v2:CustomDeepseekV3ForCausalLM.
+WARNING 12-29 15:50:38 [registry.py:413] Model architecture Qwen3MoeForCausalLM is already registered, and will be overwritten by the new model class vllm_ascend.models.qwen3_moe:CustomQwen3MoeForCausalLM.
+(VllmWorker rank=0 pid=184) INFO 12-29 15:50:38 [shm_broadcast.py:289] vLLM message queue communication handle: Handle(local_reader_ranks=[0], buffer_handle=(1, 10485760, 10, 'psm_88617e91'), local_subscribe_addr='ipc:///tmp/b41a9946-b97b-4c9d-8bdf-e329c89d31ac', remote_subscribe_addr=None, remote_addr_ipv6=False)
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487] WorkerProc failed to start.
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487] Traceback (most recent call last):
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 461, in worker_main
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     worker = WorkerProc(*args, **kwargs)
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 357, in __init__
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     self.worker.init_device()
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/vllm-workspace/vllm/vllm/worker/worker_base.py", line 606, in init_device
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     self.worker.init_device()  # type: ignore
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/vllm-workspace/vllm-ascend/vllm_ascend/worker/worker_v1.py", line 132, in init_device
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     NPUPlatform.set_device(device)
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/vllm-workspace/vllm-ascend/vllm_ascend/platform.py", line 98, in set_device
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     torch.npu.set_device(device)
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]   File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch_npu/npu/utils.py", line 80, in set_device
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487]     torch_npu._C._npu_setDevice(device_id)
+(VllmWorker rank=0 pid=184) ERROR 12-29 15:50:39 [multiproc_executor.py:487] RuntimeError: Unsupported soc version: Ascend310
+ERROR 12-29 15:50:43 [core.py:586] EngineCore failed to start.
+ERROR 12-29 15:50:43 [core.py:586] Traceback (most recent call last):
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 577, in run_engine_core
+ERROR 12-29 15:50:43 [core.py:586]     engine_core = EngineCoreProc(*args, **kwargs)
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 404, in __init__
+ERROR 12-29 15:50:43 [core.py:586]     super().__init__(vllm_config, executor_class, log_stats,
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 75, in __init__
+ERROR 12-29 15:50:43 [core.py:586]     self.model_executor = executor_class(vllm_config)
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/executor/executor_base.py", line 53, in __init__
+ERROR 12-29 15:50:43 [core.py:586]     self._init_executor()
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 93, in _init_executor
+ERROR 12-29 15:50:43 [core.py:586]     self.workers = WorkerProc.wait_for_ready(unready_workers)
+ERROR 12-29 15:50:43 [core.py:586]   File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 422, in wait_for_ready
+ERROR 12-29 15:50:43 [core.py:586]     raise e from None
+ERROR 12-29 15:50:43 [core.py:586] Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Process EngineCore_0:
+Traceback (most recent call last):
+  File "/usr/local/python3.10.17/lib/python3.10/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/local/python3.10.17/lib/python3.10/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 590, in run_engine_core
+    raise e
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 577, in run_engine_core
+    engine_core = EngineCoreProc(*args, **kwargs)
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 404, in __init__
+    super().__init__(vllm_config, executor_class, log_stats,
+  File "/vllm-workspace/vllm/vllm/v1/engine/core.py", line 75, in __init__
+    self.model_executor = executor_class(vllm_config)
+  File "/vllm-workspace/vllm/vllm/executor/executor_base.py", line 53, in __init__
+    self._init_executor()
+  File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 93, in _init_executor
+    self.workers = WorkerProc.wait_for_ready(unready_workers)
+  File "/vllm-workspace/vllm/vllm/v1/executor/multiproc_executor.py", line 422, in wait_for_ready
+    raise e from None
+Exception: WorkerProc initialization failed due to an exception in a background process. See stack trace for root cause.
+Traceback (most recent call last):
+  File "/usr/local/python3.10.17/bin/vllm", line 8, in <module>
+    sys.exit(main())
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/main.py", line 65, in main
+    args.dispatch_function(args)
+  File "/vllm-workspace/vllm/vllm/entrypoints/cli/serve.py", line 55, in cmd
+    uvloop.run(run_server(args))
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/uvloop/__init__.py", line 82, in run
+    return loop.run_until_complete(wrapper())
+  File "uvloop/loop.pyx", line 1518, in uvloop.loop.Loop.run_until_complete
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/uvloop/__init__.py", line 61, in wrapper
+    return await main
+  File "/vllm-workspace/vllm/vllm/entrypoints/openai/api_server.py", line 1431, in run_server
+    await run_server_worker(listen_address, sock, args, **uvicorn_kwargs)
+  File "/vllm-workspace/vllm/vllm/entrypoints/openai/api_server.py", line 1451, in run_server_worker
+    async with build_async_engine_client(args, client_config) as engine_client:
+  File "/usr/local/python3.10.17/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/vllm-workspace/vllm/vllm/entrypoints/openai/api_server.py", line 158, in build_async_engine_client
+    async with build_async_engine_client_from_engine_args(
+  File "/usr/local/python3.10.17/lib/python3.10/contextlib.py", line 199, in __aenter__
+    return await anext(self.gen)
+  File "/vllm-workspace/vllm/vllm/entrypoints/openai/api_server.py", line 194, in build_async_engine_client_from_engine_args
+    async_llm = AsyncLLM.from_vllm_config(
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 162, in from_vllm_config
+    return cls(
+  File "/vllm-workspace/vllm/vllm/v1/engine/async_llm.py", line 124, in __init__
+    self.engine_core = EngineCoreClient.make_async_mp_client(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 96, in make_async_mp_client
+    return AsyncMPClient(*client_args)
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 666, in __init__
+    super().__init__(
+  File "/vllm-workspace/vllm/vllm/v1/engine/core_client.py", line 403, in __init__
+    with launch_core_engines(vllm_config, executor_class,
+  File "/usr/local/python3.10.17/lib/python3.10/contextlib.py", line 142, in __exit__
+    next(self.gen)
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 434, in launch_core_engines
+    wait_for_engine_startup(
+  File "/vllm-workspace/vllm/vllm/v1/engine/utils.py", line 484, in wait_for_engine_startup
+    raise RuntimeError("Engine core initialization failed. "
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+[ERROR] 2026-12-29-15:50:45 (PID:106, Device:-1, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+$ python3 -c "import torch;import torch_npu; a = torch.randn(3, 4).npu(); print(a + a);"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch/utils/backend_registration.py", line 147, in wrap_tensor_to
+    device_idx = _normalization_device(custom_backend_name, device)
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch/utils/backend_registration.py", line 97, in _normalization_device
+    return _get_current_device_index()
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch/utils/backend_registration.py", line 91, in _get_current_device_index
+    return getattr(getattr(torch, custom_backend_name), _get_device_index)()
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch_npu/npu/utils.py", line 84, in current_device
+    torch_npu.npu._lazy_init()
+  File "/usr/local/python3.10.17/lib/python3.10/site-packages/torch_npu/npu/__init__.py", line 242, in _lazy_init
+    torch_npu._C._npu_init()
+RuntimeError: Unsupported soc version: Ascend310
+[ERROR] 2026-12-29-16:04:15 (PID:218, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+
+$ python3 -c "import torch;import torch_npu; a = torch.randn(3, 4).npu(); print(a + a);"
+[EVENT] PROFILING(117,python3):2026-12-29-17:22:41.039.428 [msprof_callback_impl.cpp:358] >>> (tid:117) Started to register profiling ctrl callback.
+[EVENT] PROFILING(117,python3):2026-12-29-17:22:41.039.619 [msprof_callback_impl.cpp:365] >>> (tid:117) Started to register profiling hash id callback.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:41.039.632 [prof_atls_plugin.cpp:122] (tid:117) RegisterProfileCallback, callback type is 7
+[EVENT] PROFILING(117,python3):2026-12-29-17:22:41.039.640 [msprof_callback_impl.cpp:372] >>> (tid:117) Started to register profiling enable host freq callback.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:41.039.645 [prof_atls_plugin.cpp:122] (tid:117) RegisterProfileCallback, callback type is 8
+[EVENT] PROFILING(117,python3):2026-12-29-17:22:41.039.650 [msprof_callback_impl.cpp:379] >>> (tid:117) Started to register profiling typeId callback.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:41.039.654 [prof_atls_plugin.cpp:122] (tid:117) RegisterProfileCallback, callback type is 6
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:41.056.172 [task_fail_callback_data_manager.cc:58] 117 TaskFailCallBackManager: Constructor.
+[INFO] HCCL(117,python3):2026-12-29-17:22:41.156.597 [adapter_rts.cc:2753] [117][adapter_rts.cc][CallBackInitRts] g_deviceType [7] g_deviceLogicId [-1] g_devicePhyId [-1]
+[INFO] PROFILING(117,python3):2026-12-29-17:22:43.605.967 [prof_atls_plugin.cpp:222] (tid:117) Module[61] register callback of ctrl handle.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:43.607.057 [prof_atls_plugin.cpp:222] (tid:117) Module[0] register callback of ctrl handle.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:43.737.307 [prof_atls_plugin.cpp:222] (tid:117) Module[45] register callback of ctrl handle.
+[INFO] GE(117,python3):2026-12-29-17:22:44.055.900 [op_tiling_manager.cc:109]117 ~FuncPerfScope:[GEPERFTRACE] The time cost of OpTilingManager::LoadSo is [318555] micro seconds.
+[INFO] PROFILING(117,python3):2026-12-29-17:22:44.095.888 [prof_atls_plugin.cpp:222] (tid:117) Module[6] register callback of ctrl handle.
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.768.578 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.768.611 [runtime_keeper.cc:156]117 CreateRuntimeImpl:[INIT][DEFAULT]Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.768.620 [runtime_keeper.cc:239]117 BootRuntime:[INIT][DEFAULT]report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.768.627 [runtime_keeper.cc:239]117 BootRuntime:[INIT][DEFAULT]Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.768.697 [api.cc:15]117 Instance:[INIT][DEFAULT]Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.768.706 [api_c.cc:2108]117 rtRegTaskFailCallbackByModule:[INIT][DEFAULT]Null apiInstance pointer, ErrCode=507000
+[ERROR] GE(117,python3):2026-12-29-17:22:44.768.733 [error_tracking.cc:121]117 RegErrorTrackingCallBack: ErrorNo: 1343225859(Failed to call runtime API!) [INIT][DEFAULT]Call rt api failed, ret: 0x7BC78
+[ERROR] GE(117,python3):2026-12-29-17:22:44.768.756 [ge_executor.cc:310]117 Initialize: ErrorNo: 4294967295(failed) [INIT][DEFAULT]Assert ((RegErrorTrackingCallBack()) == ge::SUCCESS) failed
+[ERROR] ASCENDCL(117,python3):2026-12-29-17:22:44.768.770 [acl.cpp:308]117 aclInit: [INIT][DEFAULT][Init][Geexecutor]init ge executor failed, ge errorCode = 1343225857
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.769.393 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.404 [runtime_keeper.cc:156]117 CreateRuntimeImpl:Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.410 [runtime_keeper.cc:239]117 BootRuntime:report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.416 [runtime_keeper.cc:239]117 BootRuntime:Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.437 [api.cc:15]117 Instance:Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.444 [api_c.cc:4640]117 rtPeekAtLastError:Null apiInstance pointer, ErrCode=507000
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.769.464 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.470 [runtime_keeper.cc:156]117 CreateRuntimeImpl:Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.476 [runtime_keeper.cc:239]117 BootRuntime:report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.481 [runtime_keeper.cc:239]117 BootRuntime:Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.499 [api.cc:15]117 Instance:Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.505 [api_c_device.cc:137]117 rtGetDevice:Null apiInstance pointer, ErrCode=507000
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.769.515 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.522 [runtime_keeper.cc:156]117 CreateRuntimeImpl:Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.527 [runtime_keeper.cc:239]117 BootRuntime:report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.534 [runtime_keeper.cc:239]117 BootRuntime:Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.549 [api.cc:15]117 Instance:Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.555 [api_c.cc:4640]117 rtPeekAtLastError:Null apiInstance pointer, ErrCode=507000
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.769.592 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.598 [runtime_keeper.cc:156]117 CreateRuntimeImpl:Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.604 [runtime_keeper.cc:239]117 BootRuntime:report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.608 [runtime_keeper.cc:239]117 BootRuntime:Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.623 [api.cc:15]117 Instance:Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.629 [api_c_device.cc:611]117 rtGetDevMsg:Null apiInstance pointer, ErrCode=507000
+[INFO] RUNTIME(117,python3):2026-12-29-17:22:44.769.636 [runtime_keeper.cc:142] 117 GetLibRuntimeSoName: Find chipType 0, soName (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.643 [runtime_keeper.cc:156]117 CreateRuntimeImpl:Open (null) failed, dlerror() = (null)
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.649 [runtime_keeper.cc:239]117 BootRuntime:report error module_type=6, module_name=EE9999
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.655 [runtime_keeper.cc:239]117 BootRuntime:Runtime boot failed, new Runtime failed.
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.669 [api.cc:15]117 Instance:Runtime::Instance == nullptr
+[ERROR] RUNTIME(117,python3):2026-12-29-17:22:44.769.675 [api_c_device.cc:137]117 rtGetDevice:Null apiInstance pointer, ErrCode=507000
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/backend_registration.py", line 147, in wrap_tensor_to
+    device_idx = _normalization_device(custom_backend_name, device)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/backend_registration.py", line 97, in _normalization_device
+    return _get_current_device_index()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch/utils/backend_registration.py", line 91, in _get_current_device_index
+    return getattr(getattr(torch, custom_backend_name), _get_device_index)()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch_npu/npu/utils.py", line 68, in current_device
+    torch_npu.npu._lazy_init()
+  File "/usr/local/python3.11.13/lib/python3.11/site-packages/torch_npu/npu/__init__.py", line 242, in _lazy_init
+    torch_npu._C._npu_init()
+RuntimeError: Initialize:build/CMakeFiles/torch_npu.dir/compiler_depend.ts:128 NPU function error: aclInit, error code is 507000
+[ERROR] 2026-12-29-17:22:44 (PID:117, Device:-1, RankID:-1) ERR00100 PTA call acl api failed
+[Error]: An internal error occurs in the runtime module on the host.
+        Rectify the fault based on the error information in the ascend log.
+EE9999: Inner Error!
+EE9999: [PID: 117] 2026-12-29-17:22:44.768.646 Runtime boot failed, new Runtime failed.[FUNC:BootRuntime][FILE:runtime_keeper.cc][LINE:239]
+        TraceBack (most recent call last):
+       Call rtRegTaskFailCallbackByModule("GeErrorTracking", &ErrorTrackingCallback) fail, ret: 0x7BC78[FUNC:RegErrorTrackingCallBack][FILE:error_tracking.cc][LINE:121]
+       Assert ((RegErrorTrackingCallBack()) == ge::SUCCESS) failed[FUNC:Initialize][FILE:ge_executor.cc][LINE:310]
+       [Init][Geexecutor]init ge executor failed, ge errorCode = 1343225857[FUNC:ReportCallError][FILE:log_inner.cpp][LINE:161]

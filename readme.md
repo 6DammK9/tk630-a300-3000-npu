@@ -1,5 +1,7 @@
 # Notes and sample codes on getting Atlas 300i (Model 3000) NPU running in TK630 or D920L11 #
 
+![26123101.jpg](./26123101.jpg)
+
 ## Setup guide ##
 
 - **Currently we are relying on a non-community DEB package. Only Debian based OS around Linux 5.4 e.g. Ubuntu 20.04 is supported.**
@@ -10,6 +12,7 @@
 - Besides DKMS moudle, there are many `*.ko` in the `*.deb` package. *I don't think LLM can port it into x86*
   - Such "Model 3000" cards are marked "ARM only" even in goofish. `amd64` is only supported after "Model 3010".
   - Also, in [model spec](https://support.huawei.com/enterprise/en/doc/EDOC1100116422/eb092393/specifications), it **requires proprietary PCIe Bifurcation** `x2/x2/x2/x2`, in contrast the native PLX chip as in "Model 3010" or later.
+  - Currently I'm trying to use this weird [SFF-8643 to PCIe x16 Slot Board](https://www.shinreal.com/en/products/374.html) along with a general PCIE Expansion Card.
   - Internal notes use `D100` (PCIe Device ID) or `310` (no suffix) to identify "Model 3000". *You will find all community Ascend CANN materials are not include support on this generation of NPU*.
 
 ```sh
@@ -68,6 +71,12 @@ df -h
 
 - Full ITAI desktop but with Ubuntu 20.04 or openSUSE: [BC32MBHB PT620 / TK630](./arm-desktop.md)
   - You can have GPU and WiFi to be a proper ARM desktop. NIC and USB drivers are already included in Ubuntu image.
+
+### Extra: Realtime TUI dashboard nputop ###
+
+- Check out [youyve/nputop](https://github.com/youyve/nputop) and [the commnity post](https://www.hiascend.com/developer/blog/details/02102182590804596107)
+
+- Suggested to install in the [sample docker container](./cann-docker/sample/readme.md).
 
 ## Sample codes for NPU usage (CANN) ##
 
