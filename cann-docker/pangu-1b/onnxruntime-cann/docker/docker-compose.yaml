@@ -1,0 +1,65 @@
+# Ascend310 openPangu-Embedded-1B OM inference API
+# deploy on the NPU box:  docker compose up -d --build
+# Open WebUI (on the .158 host) connection: http://<this-box>:18000/v1
+services:
+  om-api:
+    build: .
+    image: om-ascend310:latest
+    container_name: om-api
+    restart: unless-stopped
+    # same exposure style as the existing cann-3000-* containers on this host
+    network_mode: host
+    devices:
+      - /dev/davinci0
+      - /dev/davinci_manager
+      - /dev/devmm_svm
+      - /dev/hisi_hdc
+    volumes:
+      # --- Ascend driver/runtime visibility (mirrors cann-3000 container binds) ---
+      - /usr/local/Ascend/driver:/usr/local/Ascend/driver:ro
+      - /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/:ro
+      - /usr/local/Ascend/driver/tools/:/usr/local/Ascend/driver/tools/:ro
+      - /usr/local/Ascend/add-ons/:/usr/local/Ascend/add-ons/:ro
+      - /usr/local/bin/npu-smi:/usr/local/bin/npu-smi:ro
+      - /usr/local/dcmi:/usr/local/dcmi:ro
+      - /etc/ascend_install.info:/etc/ascend_install.info:ro
+      - /var/log/npu:/var/log/npu
+      - /usr/slog:/usr/slog
+      # --- model files (tokenizer + remote code) and the compiled OM ---
+      - /data/models:/data/models:ro
+      - /data/workspace-270101:/data/workspace-270101:ro
+    environment:
+      ASCEND_GLOBAL_LOG_LEVEL: "3"
+      # libascend_hal.so lives at driver/lib64 top level on this host; the image
+      # ENV only lists driver/lib64/common + driver/lib64/driver. set_env.sh in
+      # the entrypoint PREPENDS to this, so it survives.
+      LD_LIBRARY_PATH: "/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver"
+    # om_fp32_* builds = ATC with --precision_mode=force_fp32; default ATC
+    # (force_fp16) builds are numerically broken for this model!
+    # s256 = seq-256 window (longer chats); switch back to
+    # /data/workspace-270101/om_fp32_forcefp32/model.om + --seq 64 for the fast build.
+    command:
+      - --om
+      - /data/workspace-270101/om_fp32_s256_forcefp32/model.om
+      - --seq
+      - "256"
+      - --max-new
+      - "200"
+      - --port
+      - "18000"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/omenv/bin/python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:18000/health', timeout=5)\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # Reference only — Open WebUI currently runs on 192.168.50.158:8001.
+  # open-webui:
+  #   image: ghcr.io/open-webui/open-webui:main
+  #   ports: ["8001:8080"]
+  #   environment:
+  #     OPENAI_API_BASE_URL: "http://192.168.50.180:18000/v1"
+  #     ENABLE_OLLAMA_API: "false"
+  #   volumes: ["open-webui-data:/app/backend/data"]
+  # volumes: { open-webui-data: {} }

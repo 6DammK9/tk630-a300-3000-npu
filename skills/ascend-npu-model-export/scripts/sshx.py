@@ -1,14 +1,12 @@
-"""SSH helper: python sshx.py <command>  -> runs on user@192.168.50.180, prints stdout/stderr.
-Requires: pip install --user paramiko. Run with the interpreter that has paramiko (e.g. python3.11)."""
-import sys, paramiko
+"""SSH helper: python sshx.py <command>  -> runs on user@lab box (tries .58 then .180), prints stdout/stderr."""
+import sys
+import paramiko
 
-HOST, USER, PW = "192.168.50.180", "user", "password"
+HOSTS = ["192.168.50.58", "192.168.50.180"]
+
 
 def run(cmd, timeout=300):
-    c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(HOST, username=USER, password=PW, timeout=20,
-              look_for_keys=False, allow_agent=False)
+    c = connect()
     chan = c.get_transport().open_session()
     chan.settimeout(timeout)
     chan.exec_command("bash -lc " + _q(cmd))
@@ -31,15 +29,23 @@ def run(cmd, timeout=300):
     c.close()
     return rc
 
+
+def connect():
+    c = paramiko.SSHClient()
+    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    for host in HOSTS:
+        try:
+            c.connect(host, username="user", password="password", timeout=10,
+                      look_for_keys=False, allow_agent=False)
+            return c
+        except Exception:
+            continue
+    raise RuntimeError("no host reachable")
+
+
 def _q(s):
     return "'" + s.replace("'", "'\\''") + "'"
 
-def put(local, remote):
-    c = paramiko.SSHClient()
-    c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    c.connect(HOST, username=USER, password=PW, look_for_keys=False, allow_agent=False)
-    c.open_sftp().put(local, remote)
-    c.close()
 
 if __name__ == "__main__":
     sys.exit(run(" ".join(sys.argv[1:])))

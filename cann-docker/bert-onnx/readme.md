@@ -6,7 +6,7 @@
   - You may find that [our sample](../sample/) is an automatic converter instead of a real runtime.
   - 310's lack of ops may lead to failure, even the CANN version looks great.
 
-- Run files in sequence.
+- Run files in sequence. Files in `./workspace-261231` are supplementary.
 
 - Read the [generated skill](../../skills/ascend-npu-model-export/SKILL.md) for the workarounds.
 
@@ -31,6 +31,13 @@ max|CANN - CPU(fp32)| = 6.323e-03
 - However don't expect it is useful.
 
 ```log
+$ docker exec -w /data/workspace-261231 cann-3000-pangu-1b python3 -u 03-make-feed.py
+onnxruntime cpuid_info warning: Unknown CPU vendor. cpuinfo_vendor value: 15
+Some weights of BertForQuestionAnswering were not initialized from the model checkpoint at /data/models/rbt3-onnx and are newly initialized: ['qa_outputs.bias', 'qa_outputs.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+OK: feed.npz tokens.json ref_torch.npz ref_onnx_cpu.npz written to /data/workspace-261231
+ref torch span: 36 36 | onnx-cpu span: 0 60
+
 $ docker exec -w /data/workspace-261231 cann-3000-pangu-1b python3 -u 03-ask-question.py
 
 question: 华为昇腾310是什么？

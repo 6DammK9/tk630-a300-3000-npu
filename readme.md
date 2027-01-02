@@ -1,6 +1,8 @@
 # Notes and sample codes on getting Atlas 300i (Model 3000) NPU running in TK630 or D920L11 #
 
-![26123101.jpg](./26123101.jpg)
+| nputop | v1 API |
+| :---: | :---: |
+| ![26123101.jpg](./26123101.jpg) | ![27010301.jpg](./cann-docker/pangu-1b/onnxruntime-cann/27010301.jpg) |
 
 ## Setup guide ##
 
@@ -85,6 +87,11 @@ df -h
 - Minimalistic sample to get the idea: [Sample CANN container with ONNX runtime](./cann-docker/sample/readme.md)
 
 - Now here goes the [Rabbit hole](./cann-docker/rabbit-hole/readme.md). Logs included.
+
+- Follow a guide to make a BERT running: [hfl/rbt3](./cann-docker/bert-onnx/readme.md)
+
+- Getting a 1B LLM running with a twisty path: [openpangu/openPangu-Embedded-1B-model](./cann-docker/pangu-1b/readme.md)
+  - Eventually a custom docker container is generated, hosting a `/v1` API.
 
 ## Related Repos ##
 
